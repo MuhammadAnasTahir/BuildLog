@@ -44,21 +44,21 @@ export default function Timeline({ commits, win }: { commits: AnnotatedCommit[];
   return (
     <div className="relative">
       <div className="overflow-x-auto">
-        <svg viewBox={`0 0 ${W} ${H}`} className="block w-full min-w-[720px]" role="img" aria-label={label} onMouseLeave={() => setActive(null)}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="block w-full min-w-[900px]" role="img" aria-label={label} onMouseLeave={() => setActive(null)}>
           <rect x={x(win.start)} y={24} width={x(win.end) - x(win.start)} height={AXIS_Y - 24} fill="#E6F4EC" rx={4} />
           {win.graceMin > 0 && <rect x={x(win.end)} y={24} width={x(win.end + win.graceMin * 60000) - x(win.end)} height={AXIS_Y - 24} fill="#F0F7F2" />}
-          <text x={x(win.start) + 6} y={40} fontSize={14} fill="#1E7A4C" fontWeight={600}>Start {fmtShort(win.start, win.tz)}</text>
-          <text x={x(win.end) - 6} y={40} fontSize={14} fill="#1E7A4C" fontWeight={600} textAnchor="end">End {fmtShort(win.end, win.tz)}</text>
+          <text x={x(win.start) + 6} y={40} fontSize={16} fill="#1E7A4C" fontWeight={600}>Start {fmtShort(win.start, win.tz)}</text>
+          <text x={x(win.end) - 6} y={40} fontSize={16} fill="#1E7A4C" fontWeight={600} textAnchor="end">End {fmtShort(win.end, win.tz)}</text>
           <line x1={PAD} x2={W - PAD} y1={AXIS_Y} y2={AXIS_Y} stroke="#C9CFC7" />
           {ticks.map((t) => (
             <g key={t}>
               <line x1={x(t)} x2={x(t)} y1={AXIS_Y} y2={AXIS_Y + 6} stroke="#C9CFC7" />
-              <text x={x(t) + 4} y={AXIS_Y + 24} fontSize={14} fill="#55615A">{fmtDay(t, win.tz)}</text>
+              <text x={x(t) > W - 120 ? x(t) - 4 : x(t) + 4} y={AXIS_Y + 24} fontSize={16} fill="#55615A" textAnchor={x(t) > W - 120 ? "end" : "start"}>{fmtDay(t, win.tz)}</text>
             </g>
           ))}
-          {earlier > 0 && <text x={PAD} y={AXIS_Y + 48} fontSize={14} fill="#B42318">{num(earlier)} earlier</text>}
-          {later > 0 && <text x={W - PAD} y={AXIS_Y + 48} fontSize={14} fill="#B42318" textAnchor="end">{num(later)} later</text>}
-          <text x={W / 2} y={AXIS_Y + 48} fontSize={14} fill="#55615A" textAnchor="middle">Times in {tz}</text>
+          {earlier > 0 && <text x={PAD} y={AXIS_Y + 48} fontSize={16} fill="#B42318">{num(earlier)} earlier</text>}
+          {later > 0 && <text x={W - PAD} y={AXIS_Y + 48} fontSize={16} fill="#B42318" textAnchor="end">{num(later)} later</text>}
+          <text x={W / 2} y={AXIS_Y + 48} fontSize={16} fill="#55615A" textAnchor="middle">Times in {tz}</text>
           {commits.map((c, i) => {
             const out = c.position === 'before' || c.position === 'after'
             const r = radius(c)
