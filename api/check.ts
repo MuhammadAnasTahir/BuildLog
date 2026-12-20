@@ -105,11 +105,11 @@ export async function fetchRepo(repo: string, token?: string, f: Fetch = fetch):
   if (meta.private) throw new RepoError('not_found')
 
   const first = await gh(`/repos/${repo}/commits?per_page=100&page=1`, token, f)
-  const pages: any[][] = [await first.json()]
+  const pages: any[][] = [(await first.json()) as any[]]
   const last = lastPage(first.headers.get('link'))
   // Up to 300 commits. For longer histories read the newest page and the two oldest, so the first commit is always seen.
   const extra = last <= 3 ? [2, 3].filter((p) => p <= last) : [last - 1, last]
-  const more = await Promise.all(extra.map((p) => gh(`/repos/${repo}/commits?per_page=100&page=${p}`, token, f).then((r) => r.json())))
+  const more: any[][] = await Promise.all(extra.map((p) => gh(`/repos/${repo}/commits?per_page=100&page=${p}`, token, f).then((r) => r.json() as Promise<any[]>)))
   pages.push(...more)
   const raw: any[] = pages.flat()
   if (!raw.length) throw new RepoError('empty')
