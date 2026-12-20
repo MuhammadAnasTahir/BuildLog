@@ -182,7 +182,7 @@ const TTL = 10 * 60 * 1000
 
 /** Validates the input, then reads the repo, from a 10-minute cache when possible. */
 export async function checkRepo(input: string, token?: string): Promise<{ status: number; json: unknown }> {
-  if (!token) return { status: 501, json: { error: 'no_token' } }
+  if (!token) return { status: 200, json: { error: 'no_token' } }
   const repo = parseRepo(input)
   if (!repo) return { status: 400, json: { error: 'invalid' } }
   const key = repo.toLowerCase()

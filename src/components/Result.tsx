@@ -113,7 +113,7 @@ export default function Result({ data, analysis, win, isExample, onReset }: Prop
 
       {/* Key facts */}
       <Card title="Key facts">
-        <dl className="tnum grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-6">
+        <dl className="tnum grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-3">
           <Fact label="Commits" value={num(f.commits)} />
           <Fact label="Active days" value={num(f.activeDays)} />
           <Fact label="Contributors" value={num(f.contributors)} />

@@ -11,9 +11,9 @@ export async function loadRepo(repo: string): Promise<RepoData> {
   } catch {
     res = null
   }
-  if (res && res.ok && res.headers.get('content-type')?.includes('json')) return (await res.json()) as RepoData
   if (res && res.headers.get('content-type')?.includes('json')) {
-    const body = (await res.json().catch(() => ({}))) as { error?: ErrorCode }
+    const body = (await res.json().catch(() => ({}))) as RepoData & { error?: ErrorCode }
+    if (!body.error && res.ok) return body
     if (body.error && body.error !== 'no_token') throw new RepoError(body.error)
   }
   return fetchRepo(repo)

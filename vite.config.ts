@@ -8,8 +8,9 @@ function apiDev(env: Record<string, string>): Plugin {
   return {
     name: 'buildlog-api-dev',
     configureServer(server) {
-      server.middlewares.use('/api/check', async (req, res) => {
+      server.middlewares.use(async (req, res, next) => {
         const url = new URL(req.url ?? '', 'http://localhost')
+        if (url.pathname !== '/api/check') return next()
         const r = await checkRepo(url.searchParams.get('repo') ?? '', env.GITHUB_TOKEN)
         res.statusCode = r.status
         res.setHeader('Content-Type', 'application/json')
