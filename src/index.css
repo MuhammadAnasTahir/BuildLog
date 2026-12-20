@@ -26,3 +26,24 @@ body { background: var(--color-canvas); color: var(--color-ink); font-family: va
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+@layer components {
+  .label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--color-ink); }
+  .help { margin-top: 6px; font-size: 14px; color: var(--color-body); }
+  .field {
+    display: block; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink); font-size: 16px;
+  }
+  .field::placeholder { color: #8A948E; }
+  .field:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: var(--color-accent); }
+  .btn-primary, .btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px;
+    border-radius: 8px; font-weight: 600; transition: background-color 150ms, transform 100ms;
+  }
+  .btn-primary { background: var(--color-accent); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-accent-hover); }
+  .btn-secondary { background: var(--color-surface); color: var(--color-ink); border: 1px solid var(--color-line); }
+  .btn-secondary:hover:not(:disabled) { border-color: var(--color-body); }
+  .btn-primary:active:not(:disabled), .btn-secondary:active:not(:disabled) { transform: translateY(1px); }
+  .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
+}
